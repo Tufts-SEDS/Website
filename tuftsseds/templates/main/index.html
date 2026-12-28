@@ -153,7 +153,7 @@
       <div class="apo-item">
         <!-- Article-->
         <article class="apo-project">
-          <div class="apo-project-media"><a href="#"><img src="{% static 'WEBP_IMAGES/homepage/index_rocketry.webp' %}"
+          <div class="apo-project-media"><a href="{% url 'main:rocket_hp' %}"><img src="{% static 'WEBP_IMAGES/homepage/index_rocketry.webp' %}"
                 alt="cool rocket jpeg"></a></div>
           <div class="apo-project-content-wrap">
             <div class="apo-aligner-outer">
@@ -170,7 +170,7 @@
         <!-- Article-->
         <article class="apo-project">
           {% comment %} IMAGE IS A PLACEHOLDER, CHANGE IT FOR SOMETHING FROM OUR CHAPTER {% endcomment %}
-          <div class="apo-project-media"><a href="#"><img
+          <div class="apo-project-media"><a href="{% url 'main:cubesat_hp' %}"><img
                 src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/1KUNS-PF_1-U_Cubesat.jpg/960px-1KUNS-PF_1-U_Cubesat.jpg" loading="lazy"
                 alt=""></a></div>
           <div class="apo-project-content-wrap">
@@ -187,13 +187,13 @@
       <div class="apo-item">
         <!-- Article-->
         <article class="apo-project">
-          <div class="apo-project-media"><a href="#"><img
+          <div class="apo-project-media"><a href="{% url 'main:radio_telescope_hp' %}"><img
                 src="{% static 'WEBP_IMAGES/homepage/index_rad_telescope.webp' %}" alt=""></a></div>
           <div class="apo-project-content-wrap">
             <div class="apo-aligner-outer">
               <div class="apo-aligner-inner">
                 <header class="apo-project-header">
-                  <h2 class="apo-project-title"><a href="#">Radio Telescope</a></h2>
+                  <h2 class="apo-project-title"><a href="{% url 'main:radio_telescope_hp' %}">Radio Telescope</a></h2>
                 </header>
               </div>
             </div>
