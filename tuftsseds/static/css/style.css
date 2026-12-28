@@ -471,10 +471,21 @@ body {
   margin-left: -15px;
   margin-right: -15px;
   transition: height .5s ease;
+  display: flow-root;
 }
 
+/* Floats put items in rows until Isotope positions them on window load. Without
+   them the tiles stack in one column first, then jump into place. */
 .apo-isotope .apo-item {
   padding: 30px 15px 0;
+  float: left;
+}
+
+/* The slider script sets its height on window load. Hold the space until then
+   so the content below doesn't jump down a full screen. */
+.rev_slider_wrapper.fullscreen-container {
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 /* .apo-isotope.apo-cols-4 {
@@ -1835,6 +1846,20 @@ blockquote:not(:last-child) {
   margin-top: -10px;
   position: relative;
   z-index: 1;
+}
+
+/* The menu script closes the menu and adds its button at this width (see
+   mobileBreakpoint in wt.jquery.nav). Start closed, with room for the button, so
+   the open menu doesn't flash. Modernizr adds .apo-flexbox, so without
+   JavaScript the menu stays open. */
+@media all and (max-width: 767px) {
+  .apo-flexbox .apo-header .apo-navigation {
+    display: none;
+  }
+
+  .apo-flexbox .apo-header .apo-navigation-container {
+    min-height: 41px;
+  }
 }
 
 .apo-navigation > li {
