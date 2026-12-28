@@ -230,8 +230,8 @@
       $(".wiki").addClass("apo-current");
     } else if (curr_page.includes("media")) {
       $(".media").addClass("apo-current");
-    } else {
-      $(".home").addClass("apo-current");
+    } else if (window.location.pathname === "/") {
+      $(".homes").addClass("apo-current");
     }
   </script>
   {% block extrascripts %}

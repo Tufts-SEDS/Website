@@ -18,12 +18,14 @@
 {% block pagecontent %}
 <div class="apo-page">
   <!-- Slider-->
-  <div class="rev_slider_wrapper fullscreen-container">
+  <!-- The background is slide 1's photo, so it shows before the slider script starts. Change both together.-->
+  <div class="rev_slider_wrapper fullscreen-container"
+    style="background: url('{% static 'images/rocketry/rocketry_team_with_kindlevan.webp' %}') center / cover no-repeat">
     <div id="rev-slider-2" class="rev_slider fullscreenbanner apo-revslider-theme">
       <ul>
         <!-- Slide 1-->
         <li data-transition="fade" data-speed="700" data-prevslidecaption="Prev" data-nextslidecaption="Next"><img
-            src="{% static 'images/rocketry/rocketry_team_with_kindlevan.webp' %}" loading="lazy" alt="" class="rev-slidebg">
+            src="{% static 'images/rocketry/rocketry_team_with_kindlevan.webp' %}" fetchpriority="high" alt="" class="rev-slidebg">
           <!-- Layer 1-->
           <div data-x="left" data-y="center" data-width="['auto']" data-height="['auto']"
             data-hoffset="['0','100','100','30']" data-voffset="-55" data-fontsize="['14','14','14','14']"
@@ -35,7 +37,7 @@
           <!-- Layer 2-->
           <a href="#">
             <div data-x="left" data-y="center" data-width="['auto']" data-height="['auto']"
-              data-hoffset="['0','100','100','30']" data-voffset="0" data-fontsize="['60','60','60','60']"
+              data-hoffset="['0','100','100','30']" data-voffset="0" data-fontsize="['60','60','60','40']"
               data-lineheight="['60','60','60','60']" data-fontweight="['400','400','400','400']"
               data-color="['#ffffff','#ffffff','#ffffff','#ffffff']"
               data-transform_in="x:-40px;opacity:0;s:700;e:Power2.easeInOut;"
@@ -151,7 +153,7 @@
       <div class="apo-item">
         <!-- Article-->
         <article class="apo-project">
-          <div class="apo-project-media"><a href="#"><img src="{% static 'WEBP_IMAGES/homepage/index_rocketry.webp' %}"
+          <div class="apo-project-media"><a href="{% url 'main:rocket_hp' %}"><img src="{% static 'WEBP_IMAGES/homepage/index_rocketry.webp' %}"
                 alt="cool rocket jpeg"></a></div>
           <div class="apo-project-content-wrap">
             <div class="apo-aligner-outer">
@@ -168,8 +170,8 @@
         <!-- Article-->
         <article class="apo-project">
           {% comment %} IMAGE IS A PLACEHOLDER, CHANGE IT FOR SOMETHING FROM OUR CHAPTER {% endcomment %}
-          <div class="apo-project-media"><a href="#"><img
-                src="https://upload.wikimedia.org/wikipedia/commons/8/8f/1KUNS-PF_1-U_Cubesat.jpg" loading="lazy"
+          <div class="apo-project-media"><a href="{% url 'main:cubesat_hp' %}"><img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/1KUNS-PF_1-U_Cubesat.jpg/960px-1KUNS-PF_1-U_Cubesat.jpg" loading="lazy"
                 alt=""></a></div>
           <div class="apo-project-content-wrap">
             <div class="apo-aligner-outer">
@@ -185,13 +187,13 @@
       <div class="apo-item">
         <!-- Article-->
         <article class="apo-project">
-          <div class="apo-project-media"><a href="#"><img
+          <div class="apo-project-media"><a href="{% url 'main:radio_telescope_hp' %}"><img
                 src="{% static 'WEBP_IMAGES/homepage/index_rad_telescope.webp' %}" alt=""></a></div>
           <div class="apo-project-content-wrap">
             <div class="apo-aligner-outer">
               <div class="apo-aligner-inner">
                 <header class="apo-project-header">
-                  <h2 class="apo-project-title"><a href="#">Radio Telescope</a></h2>
+                  <h2 class="apo-project-title"><a href="{% url 'main:radio_telescope_hp' %}">Radio Telescope</a></h2>
                 </header>
               </div>
             </div>
@@ -222,7 +224,7 @@
       <div class="apo-item">
         <!-- Article-->
         <article class="apo-entry">
-          <div data-bg-img-src="{{ event.cover_url }}" class="apo-entry-media"></div>
+          <div style="background-image: url('{{ event.cover_url }}')" class="apo-entry-media"></div>
           <div class="apo-entry-content-wrap">
             <div class="apo-aligner-outer">
               <div class="apo-aligner-inner apo-same-height">
